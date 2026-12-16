@@ -1,0 +1,17 @@
+# Local exports, account data, private reports and build output
+*.zip
+*.csv
+*.json
+*.jsonl
+*.sqlite*
+*.html
+!index.html
+.env*
+*.png
+*.log
+/dist/
+/data/
+/private/
+/upload/
+node_modules/
+.DS_Store
