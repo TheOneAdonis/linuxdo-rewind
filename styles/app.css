@@ -1,0 +1,64 @@
+#welcome{position:fixed;inset:0;overflow:auto;isolation:isolate}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+#landing{margin:clamp(42px,13vh,196px) 0 4rem 9vw;max-width:48%;font-size:clamp(15px,min(1.3vw,2.25vh),25px)}
+#landing h1,.titleArt b{font-weight:1000;letter-spacing:.045em;line-height:1.17;color:var(--paper);-webkit-text-stroke:.065em var(--ink);paint-order:stroke fill;text-shadow:.05em .06em var(--ink)}
+#landing h1{font-size:clamp(54px,min(8vw,14vh),174px);margin:.4em 0 .2em;color:var(--gold)}
+#landing>p{font-size:1.35em;margin:.72em 0 1.2em}
+#landing .pair{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+#picker p,#settings small,#local{font-size:.86em;line-height:1.7;color:#23344c;text-shadow:0 1px 1px #fff6cd}
+#picker p{margin:1.85em 0 .8em}
+#picker p,#settings small{text-shadow:0 0 4px #fffde7,0 1px 0 #ffffeb,0 0 9px #fffde7}
+#local{font-size:.78em;display:inline-block;padding:.4em .8em;border:2px solid;background:var(--paper);clip-path:var(--step)}
+#local:before{content:"";display:inline-block;width:.65em;height:.65em;margin-right:.48em;background:#258455}
+#landing #status{color:#792d22;font-size:1em;max-width:26em}
+#status:empty{display:none}
+#settings{margin-bottom:1.15em}
+#settings input:not([type=checkbox]),#settings select{width:9em;padding:.34em;border:2px solid;border-radius:0;background:var(--paper);font:inherit}
+#settings select{width:5em}
+#settings input[type=checkbox]{width:1.15em;height:1.15em;vertical-align:middle;accent-color:var(--ink);margin:0 .2em 0 0}
+#settings>label{display:block;margin:1em 0 .15em}
+#settings small{display:block;margin-bottom:1.35em}
+#change{border-bottom:2px solid}
+#landing .key:disabled{filter:grayscale(1)}
+.drag{outline:6px dashed #f6ac3b;outline-offset:-14px}
+.titleArt{display:grid;justify-items:start;container-type:inline-size}
+.titleArt svg{width:92%;margin-bottom:-.32em;color:var(--gold);filter:drop-shadow(3px 0 var(--ink)) drop-shadow(-3px 0 var(--ink)) drop-shadow(0 -3px var(--ink)) drop-shadow(0 6px var(--ink))}
+.titleArt b{font-size:21.5cqw;white-space:nowrap}
+.player{max-width:100%;overflow-wrap:anywhere}
+#filmBody,.placeName,.pre,#details{overflow-wrap:anywhere}
+#details{overflow:auto;flex:1;background:#fff7de;color:var(--ink);line-height:1.65}
+#details article{max-width:1060px;margin:auto;padding:2.5em max(5vw,16px) 6em}
+#details h2{margin:1.2em 0 .6em;scroll-margin:24px;font-size:clamp(21px,2vw,32px)}
+#details h2:first-of-type{margin-top:.15em}
+#details p{font-size:.93em;font-weight:500}
+.ledger{overflow:auto;border:3px solid;box-shadow:4px 4px var(--ink);margin:1.6em 0}
+.ledger table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:right;background:#fffdf4;white-space:nowrap}
+.ledger th,.ledger td{padding:.5em .8em;border-bottom:1px solid #e7dec3}
+.ledger thead,.ledger tfoot{background:#ffdf71}
+.ledger tbody tr:nth-child(even){background:#f9efd4}
+.ledger tbody tr:hover{background:#daf6e9}
+.medals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,42%),1fr));gap:12px}
+.medals div{display:grid;gap:.38em;align-content:start;border:2px solid;padding:1em;background:#ffedaa;box-shadow:2px 3px var(--ink)}
+.medals .locked{filter:grayscale(1);background:#fbfaed;color:#616068}
+.medals span{font-size:.87em}
+.pins{display:flex;flex-wrap:wrap;gap:.6em}
+.pins span{background:#def3e5;border:2px solid;padding:.4em .72em}
+.pick button:disabled,.filmEnd button:disabled{opacity:.47}
+@media(max-aspect-ratio:1/1){
+ #landing{text-align:center;margin:clamp(30px,8vh,100px) auto 0;max-width:96%;font-size:clamp(13px,min(4vw,2vh),20px)}
+ #landing .pair,#landing .brand{justify-content:center}
+ #landing h1{font-size:min(17vw,9.65vh);margin-top:.34em}
+ #landing .key{font-size:1.1em;padding:0 .94em}
+ #landing #status{margin-inline:auto}
+ .titleArt{justify-items:center}
+ .titleArt svg{margin-bottom:-.16em}
+ #details{font-size:14px}
+ #scene0 .player{font-size:clamp(13px,3.8vw,20px)}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #landing{margin:5vh 0 3vh 6vw;font-size:clamp(12px,2.7vh,16px);max-width:53%}
+ #landing h1{margin:.24em 0;font-size:12vh}
+ #landing>p{margin:.5em 0 1em}
+ #landing .key{font-size:1.1em}
+}
+@media(max-width:420px){#game .tools{gap:6px}#game header .brand{font-size:15px}#game header .tools .stats{font-size:12px}}
