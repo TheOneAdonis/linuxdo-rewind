@@ -1,7 +1,7 @@
 // Reproducible fictional data. No archive is bundled with this project.
 function exampleData(){
   const t={user_archive:[],visits:[],badges:[],likes:[]}
-  const year=2025
+  const year=2026
   const subjects=[
     ['开发调优','用 Python 拼了一张像素地图','第一次把代码里的坐标变成画面，感觉还挺神奇。'],
     ['资源荟萃','周末开源项目分享','我觉得这个小工具最有用的功能是自动保存。'],
@@ -30,7 +30,7 @@ function exampleData(){
         like_count:u===200?98:u<14?49-u:rand(8),reply_count:rand(3)})
     }
   }
-  const data=Rewind.summarize(t,year,{name:'PLAYER 01',excerpts:true,asOf:year+'-12-31'})
+  const data=Rewind.summarize(t,year,{name:'PLAYER 01',excerpts:true,discover:true,asOf:year+'-12-31'})
   data.demo=true
   return data
 }

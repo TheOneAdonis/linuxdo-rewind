@@ -38,7 +38,7 @@ function sections(){
     ['book','阅读习惯','今年，你在这里读了',0,'小时',''],
     ['chart','季度画像','这一季，你写下了',0,'条发言',''],
     ['tag','话题偏好','这一年，你参与了',D.topics,'个话题','暂时没有可统计的分区。'],
-    ['chat','字里行间','这一年，你留下了',t[1],'条发言','暂时没有匹配词表的关键词。'],
+    ['chat','字里行间','这一年，你留下了',t[1],'条发言','本年度没有匹配的关键词。'],
     ['film','高光回放','你在社区留下了',t[1],'条发言',D.excerpts?'还没有可以回放的发言。':'你开了 '+nice(t[6])+' 个话题，写了 '+nice(D.replies)+' 条回复。<br>重新导入时可开启原文回放。']
   ]
   chapterNames=artOrder.map(i=>stories[i][1])
@@ -87,7 +87,7 @@ function dataBook(){
     '<div class="ledger"><table><thead><tr>'+['月份','发言','开帖','阅读帖数','阅读小时','送赞','获赞','收到回复'].map(n=>'<th>'+n+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody><tfoot>'+line('合计',t)+'</tfoot></table></div>'+
     '<p>发言含主题帖与回复。获赞和收到的回复按原帖发表日期归入月份，数值截至导出时。没有记录的项目按 0 显示。</p>'+
     '<h2 id="awards">年度成就　'+achievements.filter(a=>a[3]).length+' / '+achievements.length+'</h2><div class="medals">'+achievements.map(([ic,n,v,on,rule])=>'<div class="'+(on?'lit':'locked')+'">'+icon(ic,32)+'<b>'+n+'</b><span>'+rule+'</span><small>'+(on?'达成':'未达成')+' · '+v+'</small></div>').join('')+'</div>'+
-    '<h2>社区徽章</h2><div class="pins">'+(D.badges.map(([s,v])=>'<span>'+esc(s)+' × '+v+'</span>').join('')||'没有当年授予的徽章记录。')+'</div><p>词云仅统计内置词表，每个词在一条发言中最多记一次。季度日均值按该季度已覆盖的日历天数计算。</p></article>'
+    '<h2>社区徽章</h2><div class="pins">'+(D.badges.map(([s,v])=>'<span>'+esc(s)+' × '+v+'</span>').join('')||'没有当年授予的徽章记录。')+'</div><p>词云统计内置词表'+(D.discover?'和在至少 3 条发言中出现的高频词':'')+'，同一条发言中的重复词只记一次。季度日均值按该季度已覆盖的日历天数计算。</p></article>'
 }
 function poster(){
   const c=mk(1200,780),g=c.getContext('2d'),S=newScene(0,env(null,1200,780)),G=init(S.w,S.h)
@@ -97,7 +97,7 @@ function poster(){
   g.fillStyle=K;g.fillRect(64,74,550,421)
   g.fillStyle=F;g.fillRect(70,80,538,408)
   g.fillStyle=K
-  function line(s,y,size){g.font='900 '+size+'px sans-serif';g.fillText(s,102,y,472)}
+  function line(s,y,size){g.font='900 '+size+'px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif';g.fillText(s,102,y,472)}
   line('LINUX DO   /   '+D.year+(D.demo?'   演示':''),142,31)
   line(shorten(D.name,16),213,54)
   line('来过 '+nice(D.visited)+' 天，读过 '+nice(D.tot[2])+' 帖',290,32)

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#74caff">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="用 LINUX DO 个人数据导出包生成 15 屏像素年报。归档只在浏览器本地处理，可下载离线版，支持导出 PNG 纪念卡。非官方项目。">
 <title>LINUX DO · 像素年报</title>
 <link rel="stylesheet" href="styles/story.css">
 <link rel="stylesheet" href="styles/new.css">
@@ -21,16 +22,22 @@
     <div id="picker">
       <input id="archive" type="file" accept=".zip,application/zip" hidden>
       <div class="pair"><button class="key cta yellow" id="browse"><span data-ico="book"></span>选择 ZIP</button><button class="key cta" id="demo"><span data-ico="play"></span>试玩示例</button></div>
-      <p>也可以把 LINUX DO 导出包直接拖到这里。<br>在个人偏好设置中选择「导出数据」获取 ZIP。</p>
+      <p>也可以把 LINUX DO 导出包直接拖到这里。<br>在<a href="https://linux.do/my/preferences/account" target="_blank" rel="noopener noreferrer">账户偏好设置 ↗</a>底部选择「导出您的数据」。</p>
     </div>
     <div id="settings" hidden>
       <div class="pair"><label>年份 <select id="year"></select></label><label>昵称 <input id="name" maxlength="24" placeholder="选填" autocomplete="off"></label></div>
       <label><input type="checkbox" id="excerpts"> 显示精选发言原文和楼层链接</label>
-      <small>可能含受限分区或个人信息，截图前请检查。</small>
+      <label id="discoverRow"><input type="checkbox" id="discover"> 从发言中提取更多高频词</label>
+      <small>开启以上选项可能显示受限分区内容或个人信息，截图前请检查。</small>
       <div class="pair"><button class="key cta yellow" id="run">生成年报 <span data-ico="play"></span></button><button id="change">换个文件</button></div>
     </div>
     <p id="status" role="status"></p>
-    <div id="local">仅在浏览器内处理 · 无需登录 · 不上传数据</div>
+    <div id="local">本机处理 · 无需登录 · 不上传或保存归档</div>
+    <nav id="links" aria-label="项目链接">
+      <a href="dist/ldo-rewind.html" id="offline" download="ldo-rewind.html">下载离线版</a>
+      <a href="https://github.com/TheOneAdonis/linuxdo-rewind" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+      <span>非官方项目</span>
+    </nav>
     <noscript>请使用开启 JavaScript 的浏览器打开本页面。</noscript>
   </div>
 </div>

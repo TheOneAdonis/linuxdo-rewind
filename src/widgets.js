@@ -149,7 +149,7 @@ function bootWidgets({tone,stats}){
  g.push({x,y,ww,hh,tw,fs,word,n,i});break
  }
  }
- $('cloud').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-label="选择一个词查看所在发言数">'+g.map(({x,y,tw,fs,word,n,i})=>'<text x="'+x+'" y="'+(y+.36*fs)+'" role="button" tabindex="0" font-size="'+fs+'" text-anchor="middle" textLength="'+tw+'" lengthAdjust="spacingAndGlyphs" fill="'+swatch[i%6]+'" aria-label="'+word+' '+n+' 条">'+word+'</text>').join('')+'</svg>'
+ $('cloud').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-label="选择一个词查看所在发言数">'+g.map(({x,y,tw,fs,word,n,i})=>'<text x="'+x+'" y="'+(y+.36*fs)+'" role="button" tabindex="0" font-size="'+fs+'" text-anchor="middle" textLength="'+tw+'" lengthAdjust="spacingAndGlyphs" fill="'+swatch[i%6]+'" aria-label="'+esc(word)+' '+n+' 条">'+esc(word)+'</text>').join('')+'</svg>'
  const elems=Array.from($('cloud').querySelectorAll('text'))
  function choose(j){
  let [w,n,list]=words[g[j].i],mx=Math.max(...list),m=list.flatMap((v,k)=>v===mx?[k+1]:[])

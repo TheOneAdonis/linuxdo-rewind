@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 134" width="990" height="134" role="img" aria-labelledby="title">
+  <title id="title">在 LINUX DO 导出您的数据，收到站内通知后下载 ZIP，然后到年报页选择 ZIP</title>
+  <rect width="990" height="134" fill="#191929"/>
+  <g fill="#fff7df">
+    <path d="M15 14h287v6h6v94h-6v6H15v-6H9V20h6z"/>
+    <path d="M352 14h286v6h6v94h-6v6H352v-6h-6V20h6z"/>
+    <path d="M688 14h287v6h6v94h-6v6H688v-6h-6V20h6z"/>
+  </g>
+  <g fill="#ffd23c">
+    <path d="M316 49h7v6h6v6h6v12h-6v6h-6v6h-7V73h6V61h-6zM652 49h7v6h6v6h6v12h-6v6h-6v6h-7V73h6V61h-6z"/>
+    <path stroke="#191929" stroke-width="3" d="M28 44h47v47H28zM364 44h47v47h-47zM700 44h47v47h-47z"/>
+  </g>
+  <g font-family="monospace" font-size="27" font-weight="bold" text-anchor="middle" fill="#191929">
+    <text x="51" y="77">01</text><text x="387" y="77">02</text><text x="723" y="77">03</text>
+  </g>
+  <g font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" fill="#191929">
+    <g font-size="19" fill="#3b556f"><text x="94" y="52">偏好设置 → 账户</text><text x="430" y="52">收到站内通知</text><text x="766" y="52">像素年报首页</text></g>
+    <g font-size="27" font-weight="bold"><text x="94" y="91">导出您的数据</text><text x="430" y="91">下载 ZIP</text><text x="766" y="91">选择 ZIP</text></g>
+  </g>
+</svg>

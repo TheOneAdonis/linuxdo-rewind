@@ -62,3 +62,9 @@
  #landing .key{font-size:1.1em}
 }
 @media(max-width:420px){#game .tools{gap:6px}#game header .brand{font-size:15px}#game header .tools .stats{font-size:12px}}
+#links{display:flex;align-items:center;flex-wrap:wrap;gap:.4em 1.3em;margin:.7em 0 0;width:fit-content;font-size:.82em;background:var(--paper);border:2px solid var(--ink);padding:.45em .8em;line-height:1.55}
+#links span{color:#555364;font-size:.92em}
+#landing a{font-weight:800;text-decoration:underline;text-underline-offset:.19em}
+#landing a:hover{color:#8f4200}
+#settings label+label{margin-top:.5em}
+@media(max-aspect-ratio:1/1){#links{justify-content:center;margin-inline:auto}#settings small{max-width:28em;margin-inline:auto}}

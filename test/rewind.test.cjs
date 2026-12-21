@@ -78,3 +78,32 @@ test('私信不会单独生成可选年份',()=>{
   assert.deepEqual(R.available(t),[])
   assert.throws(()=>R.summarize(t,2024))
 })
+
+test('提取高频词须另行开启，按不同发言和月份计数，排除私信、引用及联系方式',()=>{
+  const t=empty()
+  t.user_archive=[1,2,3].map((id,i)=>post(id,{
+    created_at:'2024-0'+(i+1)+'-02 02:00:00 UTC',
+    post_raw:'Astronomy astronomy 天文 Python @HiddenUser zzzmail@example.org https://domain.test/path [quote]Quoted[/quote] `InlineSecret`'+(i<2?' Infrequent':'')
+  }))
+  t.user_archive.push(post(4,{is_pm:'是',post_raw:'Infrequent Astronomy'}),t.user_archive[0])
+  const plain=R.summarize(t,2024)
+  assert.doesNotMatch(JSON.stringify(plain),/astronomy|天文/i)
+  const s=R.summarize(t,2024,{discover:true})
+  assert.equal(s.excerpts,false)
+  assert.equal(s.discover,true)
+  assert.deepEqual(s.cloud[0].find(r=>r[0]==='Astronomy'),['Astronomy',3,[1,1,1,0,0,0,0,0,0,0,0,0]])
+  assert.equal(s.cloud[0].filter(r=>r[0].toLowerCase()==='python').length,1)
+  assert.doesNotMatch(JSON.stringify(s),/infrequent|hiddenuser|zzzmail|quoted|inlinesecret|domain|example|保密的标题/i)
+  assert.equal(s.quotes[0][2],'')
+  assert.equal(s.quotes[0][4],'')
+})
+
+test('不支持分词的浏览器仍可正常统计内置词表',()=>{
+  const original=Intl.Segmenter
+  try{
+    Intl.Segmenter=undefined
+    const s=R.summarize({...empty(),user_archive:[post(1)]},2024,{discover:true})
+    assert.equal(s.discover,false)
+    assert.equal(s.cloud[0].find(r=>r[0]==='Python')[1],1)
+  }finally{Intl.Segmenter=original}
+})

@@ -1,6 +1,7 @@
 'use strict'
 for(const el of all('[data-ico]'))el.outerHTML=tools[el.dataset.ico]
 let tables,busy=false
+$('discoverRow').hidden=typeof Intl.Segmenter!=='function'
 const say=text=>{$('status').textContent=text}
 function background(){
   const canvas=$('sky')
@@ -28,7 +29,7 @@ async function read(file){
   $('picker').hidden=false
   $('browse').disabled=$('demo').disabled=true
   $('settings').hidden=true
-  $('excerpts').checked=false
+  $('excerpts').checked=$('discover').checked=false
   $('name').value=''
   tables=null
   say('正在本地解压…')
@@ -54,7 +55,7 @@ $('run').onclick=()=>{
   say('正在整理年度数据…')
   setTimeout(()=>{
     try{
-      mount(Rewind.summarize(tables,+$('year').value,{name:$('name').value,excerpts:$('excerpts').checked}))
+      mount(Rewind.summarize(tables,+$('year').value,{name:$('name').value,excerpts:$('excerpts').checked,discover:$('discover').checked}))
     }catch(err){
       console.error(err)
       busy=false

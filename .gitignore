@@ -9,7 +9,9 @@
 .env*
 *.png
 *.log
-/dist/
+/dist/*
+!/dist/ldo-rewind.html
+!/docs/demo-card.png
 /data/
 /private/
 /upload/
