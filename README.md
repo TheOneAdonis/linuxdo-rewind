@@ -7,9 +7,7 @@
   <a href="https://theoneadonis.github.io/linuxdo-rewind/"><img alt="GitHub Pages" src="https://img.shields.io/website?url=https%3A%2F%2Ftheoneadonis.github.io%2Flinuxdo-rewind%2F&amp;label=GitHub%20Pages&amp;up_message=Live&amp;down_message=Offline&amp;up_color=168159&amp;down_color=C03940&amp;style=flat&amp;labelColor=101E30" height="20"></a>
 </p>
 
-这一年，哪一天你回了最多的帖？凌晨四点还在聊什么？把个人数据导出包拖进浏览器，跟着小企鹅翻完 15 屏年度故事。
-
-**本项目认可 [LINUX DO 社区](https://linux.do/) 倡导的「真诚、友善、团结、专业」。** 感谢每一位写教程、解答问题、分享生活的佬友。LDO Rewind 是佬友独立开发的非官方项目。
+**本项目认可 [LINUX DO 社区](https://linux.do/) 倡导的「真诚、友善、团结、专业」。** 
 
 [**在线体验**](https://theoneadonis.github.io/linuxdo-rewind/)　·　[**下载离线版**](https://github.com/TheOneAdonis/linuxdo-rewind/raw/refs/heads/main/dist/ldo-rewind.html)　·　[**导出我的数据**](https://linux.do/my/preferences/account)
 
