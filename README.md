@@ -12,7 +12,7 @@
 [**在线体验**](https://theoneadonis.github.io/linuxdo-rewind/)　·　[**下载离线版**](https://github.com/TheOneAdonis/linuxdo-rewind/raw/refs/heads/main/dist/ldo-rewind.html)　·　[**导出我的数据**](https://linux.do/my/preferences/account)
 
 <p align="center">
-  <img src="docs/demo-card.png" alt="示例玩家 PLAYER 01 的年度纪念卡。戴着耳机的小企鹅在湖畔用电脑，左侧显示到访、阅读、发言和送赞统计。" width="720">
+  <img src="docs/demo-card.png" alt="示例玩家 PLAYER 01 的年度纪念卡，含阅读、发言、互动统计、发言日历和连续到访天数。" width="480">
   <br>
   <sub>用虚构数据生成的 PNG 纪念卡。没有 ZIP 也能点「试玩示例」走完全程。</sub>
 </p>
@@ -24,7 +24,7 @@
 1. 登录 LINUX DO，打开[偏好设置 → 账户](https://linux.do/my/preferences/account)，在页面底部选择「导出您的数据」。
 2. 等待站内通知，下载原始 ZIP，保留压缩包即可。**请勿把导出包发给他人或上传到 Issue。**
 3. 在年报首页点「选择 ZIP」或拖入文件，选择年份，按需填写昵称，点「生成年报」。不填昵称时显示 PLAYER 01。
-4. 用滚轮、方向键或上下滑动翻页。打开「章节目录」可跳转或减少动态效果。「数据册」里有月度明细和成就条件，最后一屏可以保存 PNG 纪念卡。
+4. 用滚轮、方向键或上下滑动翻页。打开「章节目录」可跳转或减少动态效果。在「数据册」查看月度明细和成就条件。点数据册顶部或故事最后一屏的「保存纪念卡」，即可预览并下载 PNG。
 
 想完全离线使用，可以先把 [ldo-rewind.html](dist/ldo-rewind.html) 下载到电脑，再断开网络，用新版浏览器打开它并选择 ZIP。在 GitHub 文件预览页可用右上角的下载按钮保存原始文件。
 
@@ -35,9 +35,9 @@
 | 默认 | 到访日历、阅读时长、分区、徽章、内置词表命中情况等。高光隐藏标题、原文和楼层链接。 |
 | 显示精选发言原文和楼层链接 | 展示部分主题标题、发言片段和原帖入口，可能涉及受限分区。 |
 | 从发言中提取更多高频词 | 在浏览器内分词，补充至少出现在 3 条不同发言中的词。即使隐藏原文也可能显示人名或专有名词。 |
-| 保存纪念卡 | PNG 只展示年份、昵称、到访天数、阅读帖数、发言数、送赞数和截止日期。 |
+| 保存纪念卡 | 1080 × 1440 的 PNG 包含昵称、日期范围、到访与连访、阅读量与时长、参与话题、发言与互动、徽章数、单日发言峰值、单帖最高获赞和发言日历。 |
 
-两项扩展选项分别控制，默认均关闭。分享截图或纪念卡前请检查昵称和画面内容。
+两项扩展选项分别控制，默认均关闭。纪念卡始终省略原文、链接、分区、词云和徽章名称。发言日历会显示每天的发言活跃程度，空心格表示归档尚未覆盖的日期。分享前请检查昵称和画面内容。
 
 ## 数据与隐私
 
@@ -58,21 +58,21 @@
 
 ## 开发与部署
 
-开发使用 Node.js 24，无需安装依赖。在项目根目录运行以下命令，重建单文件版并执行测试。
+开发使用 Node.js 24，无需安装依赖。在项目根目录运行以下命令，重建在线版和离线版并执行测试。
 
 ~~~bash
 node scripts/build.cjs
 node --test
 ~~~
 
-直接打开根目录的 `index.html` 即可预览。修改前端源码后，连同重新生成的 `dist/ldo-rewind.html` 一起提交，测试会检查离线版是否与源码一致。
+页面模板位于 `src/page.html`。构建时把横屏和竖屏的首屏像素画、样式和脚本嵌入 HTML，浏览器无需等故事脚本执行就能显示首页。直接打开根目录的 `index.html` 即可预览。修改源码后，请一并提交重新生成的 `index.html` 和 `dist/ldo-rewind.html`。
 
 在 GitHub Pages 中选择 **Deploy from a branch → main → /(root)**。网页使用相对资源路径，可以部署在项目子目录。请将个人归档和真实年报放在仓库目录之外。
 
 | 文件 | 用途 |
 | --- | --- |
 | `src/archive.js`、`src/stats.js` | ZIP、CSV、时区、统计和词表 |
-| `src/story.js`、`src/parts.js`、`src/widgets.js` | 故事文案、图表、成就和纪念卡 |
+| `src/story.js`、`src/parts.js`、`src/widgets.js`、`src/card.js` | 故事文案、图表、成就和纪念卡 |
 | `src/engine.js`、`src/render.js` | 滚动、触控、音效和场景转场 |
 | `src/mascot.js`、`src/world.js`、`src/focal.js` | 企鹅、像素场景和动画 |
 | `src/demo.js`、`src/main.js` | 虚构示例、导入和初始化 |

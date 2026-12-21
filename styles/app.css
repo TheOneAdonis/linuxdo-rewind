@@ -1,5 +1,10 @@
 #welcome{position:fixed;inset:0;overflow:auto;isolation:isolate}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+/* Static first frame of scene 0 at t=1.31, 403×240 and 332×395. The build
+   embeds both so painting the welcome page never waits for the story engine. */
+#welcome:before{content:"";position:fixed;inset:0;z-index:-1;image-rendering:pixelated;background:url(../assets/wide.webp) 74% 65%/cover no-repeat}
+@media(max-aspect-ratio:1/1){#welcome:before{background-image:url(../assets/tall.webp);background-position:50% 72%}}
+#landing [data-ico]{width:1em;height:1em}
+
 #landing{margin:clamp(42px,13vh,196px) 0 4rem 9vw;max-width:48%;font-size:clamp(15px,min(1.3vw,2.25vh),25px)}
 #landing h1,.titleArt b{font-weight:1000;letter-spacing:.045em;line-height:1.17;color:var(--paper);-webkit-text-stroke:.065em var(--ink);paint-order:stroke fill;text-shadow:.05em .06em var(--ink)}
 #landing h1{font-size:clamp(54px,min(8vw,14vh),174px);margin:.4em 0 .2em;color:var(--gold)}
@@ -19,7 +24,7 @@
 #settings>label{display:block;margin:1em 0 .15em}
 #settings small{display:block;margin-bottom:1.35em}
 #change{border-bottom:2px solid}
-#landing .key:disabled{filter:grayscale(1)}
+#landing .key:disabled{cursor:progress}
 .drag{outline:6px dashed #f6ac3b;outline-offset:-14px}
 .titleArt{display:grid;justify-items:start;container-type:inline-size}
 .titleArt svg{width:92%;margin-bottom:-.32em;color:var(--gold);filter:drop-shadow(3px 0 var(--ink)) drop-shadow(-3px 0 var(--ink)) drop-shadow(0 -3px var(--ink)) drop-shadow(0 6px var(--ink))}
@@ -68,3 +73,10 @@
 #landing a:hover{color:#8f4200}
 #settings label+label{margin-top:.5em}
 @media(max-aspect-ratio:1/1){#links{justify-content:center;margin-inline:auto}#settings small{max-width:28em;margin-inline:auto}}
+.bookActions{display:flex;align-items:center;gap:clamp(16px,3vw,40px)}
+.strip .bookActions button{min-height:36px}
+@media(max-width:600px){.strip strong{display:none}}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:1/1){
+ #landing{margin-top:4vh;font-size:clamp(13px,1.8vh,18px)}
+ #landing h1{font-size:8vh}
+}

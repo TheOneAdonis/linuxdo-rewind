@@ -1,4 +1,4 @@
-function number(s){
+function pixelDigits(s,draw){
 let glyph={
  0:'011110 110011 110011 110011 110011 110011 110011 110011 011110',
  1:'001100 011100 111100 001100 001100 001100 001100 001100 111111',
@@ -13,7 +13,12 @@ let glyph={
  ' ': '00 00 00 00 00 00 00 00 00',':':'00 00 11 11 00 00 11 11 00',',':'00 00 00 00 00 00 00 11 11 01 10',
  '.':'00 00 00 00 00 00 00 11 11'
 }
-let d='',off=0
-for(let c of s){let a=glyph[c].split(' ');a.forEach((r,y)=>[...r].forEach((n,x)=>{if(+n)d+='M'+(off+x)+' '+y+'h1v1h-1z'}));off+=a[0].length+1.25}
-return '<svg viewBox="0 0 '+(off-1.25)+' 10.8" role="img" aria-label="'+s+'" style="overflow:visible" shape-rendering="crispEdges"><title>'+s+'</title><path fill="currentColor" d="'+d+'"/></svg>'
+let off=0
+for(let c of s){let a=glyph[c].split(' ');a.forEach((r,y)=>[...r].forEach((n,x)=>{if(+n)draw(off+x,y)}));off+=a[0].length+1.25}
+return off-1.25
+}
+function number(s){
+let d=''
+const width=pixelDigits(s,(x,y)=>{d+='M'+x+' '+y+'h1v1h-1z'})
+return '<svg viewBox="0 0 '+width+' 10.8" role="img" aria-label="'+s+'" style="overflow:visible" shape-rendering="crispEdges"><title>'+s+'</title><path fill="currentColor" d="'+d+'"/></svg>'
 }

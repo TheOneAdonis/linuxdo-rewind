@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#74caff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="用 LINUX DO 个人数据导出包生成 15 屏像素年报。归档只在浏览器本地处理，可下载离线版，支持导出 PNG 纪念卡。非官方项目。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23191829' d='M2 0h12v2h2v12h-2v2H2v-2H0V2h2z'/%3E%3Cpath fill='%23ffd340' d='M3 4h2v8H3zm3 3h2V5h2V3h3v10h-3v-2H8V9H6z'/%3E%3C/svg%3E">
+<title>LINUX DO · 像素年报</title>
+<link rel="stylesheet" href="styles/story.css">
+<link rel="stylesheet" href="styles/new.css">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+<div id="welcome">
+  <div id="landing">
+    <div class="brand"><i></i>LINUX DO <span> / REWIND</span></div>
+    <h1>像素年报</h1>
+    <p>把这一年，读成一场像素冒险。</p>
+    <div id="picker">
+      <input id="archive" type="file" accept=".zip,application/zip" hidden>
+      <div class="pair"><button class="key cta yellow" id="browse" disabled><span data-ico="book"></span>选择 ZIP</button><button class="key cta" id="demo" disabled><span data-ico="play"></span>试玩示例</button></div>
+      <p>也可以把 LINUX DO 导出包直接拖到这里。<br>在<a href="https://linux.do/my/preferences/account" target="_blank" rel="noopener noreferrer">账户偏好设置 ↗</a>底部选择「导出您的数据」。</p>
+    </div>
+    <div id="settings" hidden>
+      <div class="pair"><label>年份 <select id="year"></select></label><label>昵称 <input id="name" maxlength="24" placeholder="选填" autocomplete="off"></label></div>
+      <label><input type="checkbox" id="excerpts"> 显示精选发言原文和楼层链接</label>
+      <label id="discoverRow"><input type="checkbox" id="discover"> 从发言中提取更多高频词</label>
+      <small>开启以上选项可能显示受限分区内容或个人信息，截图前请检查。</small>
+      <div class="pair"><button class="key cta yellow" id="run">生成年报 <span data-ico="play"></span></button><button id="change">换个文件</button></div>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="local">本机处理 · 无需登录 · 不上传或保存归档</div>
+    <nav id="links" aria-label="项目链接">
+      <a href="dist/ldo-rewind.html" id="offline" download="ldo-rewind.html">下载离线版</a>
+      <a href="https://github.com/TheOneAdonis/linuxdo-rewind" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+      <span>非官方项目</span>
+    </nav>
+    <noscript>请使用开启 JavaScript 的浏览器打开本页面。</noscript>
+  </div>
+</div>
+<div id="game" hidden>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<header>
+<div class="brand"><i></i>LINUX DO<span></span></div>
+<div class="tools">
+<button class="key" id="restart" title="重新导入" aria-label="重新导入"><span data-ico="replay"></span></button>
+<button class="key" aria-label="开启音效" aria-pressed="false" title="开启音效" id="sound"><span data-ico="mute"></span></button>
+<button class="key" aria-label="章节目录" aria-haspopup="dialog" title="章节目录" id="menu"><span data-ico="grid"></span></button>
+<button class="key stats" aria-haspopup="dialog" data-stats><span data-ico="chart"></span> 数据册</button>
+</div>
+</header>
+<main id="reader" aria-label="年度故事">
+
+</main>
+<footer>
+<div class="progress"><span id="num">01</span><span class="total">/ 15</span><div id="track"></div></div>
+<button id="hint"><span>向下滚动</span><span data-ico="chev"></span></button>
+<div class="footkeys">
+<button class="key" id="back" aria-label="上一屏" title="上一屏 ↑"><span data-ico="up"></span></button>
+<button class="key" id="next" aria-label="下一屏" title="下一屏 ↓"><span data-ico="down"></span></button>
+</div>
+</footer>
+<div id="alive" class="sr" aria-live="polite" aria-atomic="true"></div>
+<div id="splashes" aria-hidden="true"></div>
+</div>
+<dialog id="chapters" aria-labelledby="chTitle">
+<div class="dialogbar"><h2 id="chTitle"><span data-ico="grid"></span> 选择章节</h2><button class="close" aria-label="关闭目录" data-close><span data-ico="x"></span></button></div>
+<div class="catalog"></div>
+<div class="chbase"><button class="check" id="motion" aria-pressed="false"><i></i>减少动态效果</button>
+<button class="plain" data-stats>全部统计与成就 →</button></div>
+</dialog>
+<dialog id="stats" aria-label="完整年度数据册"><div class="strip"><button id="return" data-close><span data-ico="left"></span> 返回故事</button><strong>LINUX DO <span>/</span> 年度数据册</strong><div class="bookActions"><button data-save aria-haspopup="dialog"><span data-ico="download"></span> 保存纪念卡</button><button class="close" data-close aria-label="关闭数据册"><span data-ico="x"></span></button></div></div><div id="details"></div></dialog>
+<dialog id="share" aria-labelledby="stitle">
+<div class="dialogbar"><h2 id="stitle"><span data-ico="heart"></span> 年度纪念卡</h2><button class="close" aria-label="关闭纪念卡" data-close><span data-ico="x"></span></button></div>
+<img alt="年度纪念卡" id="posterImg" width="1080" height="1440"><div class="cardfoot"><a id="download" download="LINUX_DO.png" class="key cta"><span data-ico="download"></span> 下载 PNG</a><small>也可以长按图片保存</small></div>
+</dialog>
+<script src="src/archive.js"></script>
+<script src="src/stats.js"></script>
+<script src="src/icons.js"></script>
+<script src="src/bits.js"></script>
+<script src="src/mascot.js"></script>
+<script src="src/world.js"></script>
+<script src="src/focal.js"></script>
+<script src="src/render.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/widgets.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/story.js"></script>
+<script src="src/card.js"></script>
+<script src="src/demo.js"></script>
+<script src="src/main.js"></script>
+</body></html>

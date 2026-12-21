@@ -112,8 +112,11 @@ dialog[open]{animation:appears .18s ease-out}
 .strip strong{font-size:14px;letter-spacing:.045em}
 .strip span{margin:0 .6em}
 #details{display:block;width:100%;flex:1;border:0;min-height:0}
-#share{width:min(92vw,51vh,540px);max-height:96dvh}
-#posterImg{display:block;width:100%;height:auto}
+#share{width:min(92vw,540px,max(264px,72dvh - 100px));max-height:96dvh}
+#share[open]{display:flex;flex-direction:column}
+#share .dialogbar,#share .cardfoot{flex:none}
+#posterImg{display:block;width:100%;height:auto;min-height:0;object-fit:contain}
+@media(max-height:500px){#share .dialogbar,#share .cardfoot{padding:5px 10px}#share .cardfoot small{display:none}}
 .cardfoot{padding:13px 12px 17px;justify-content:space-around;gap:5px;flex-wrap:wrap}
 .cardfoot .key{font-size:14px;background:var(--gold)}
 .cardfoot small{font-size:12px}
@@ -175,7 +178,7 @@ dialog[open]{animation:appears .18s ease-out}
  .digits{filter:drop-shadow(2px 3px 0 var(--shadow))}
  .brand span{font-size:10px}
  #hint,.progress{font-size:11px}
- #share{min-width:236px}
+
 }
 @media(max-width:360px){.catalog small{display:none}.tools{gap:7px}.stats{padding:0 5px}.tag{font-size:12px}}
 @media (max-height:610px) and (max-aspect-ratio:999/1000){

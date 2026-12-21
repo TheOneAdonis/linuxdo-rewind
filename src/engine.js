@@ -271,7 +271,10 @@ function stats(){
  $('details').scrollTop=0
 }
 all('[data-stats]').forEach(b=>b.onclick=stats)
-$('save').onclick=()=>{poster();openModal('share')}
+all('[data-save]').forEach(b=>b.onclick=()=>{
+ if(!$('posterImg').hasAttribute('src'))poster()
+ openModal('share')
+})
 function setQuiet(){
  document.documentElement.classList.toggle('quiet',quiet)
  $('motion').setAttribute('aria-pressed',String(quiet))

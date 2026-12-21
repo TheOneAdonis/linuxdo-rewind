@@ -6,6 +6,7 @@
 *.sqlite*
 *.html
 !index.html
+!/src/page.html
 .env*
 *.png
 *.log

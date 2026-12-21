@@ -3,14 +3,6 @@ for(const el of all('[data-ico]'))el.outerHTML=tools[el.dataset.ico]
 let tables,busy=false
 $('discoverRow').hidden=typeof Intl.Segmenter!=='function'
 const say=text=>{$('status').textContent=text}
-function background(){
-  const canvas=$('sky')
-  if(!canvas)return
-  const S=newScene(0,env(null,innerWidth,innerHeight)),G=init(S.w,S.h)
-  canvas.width=S.w;canvas.height=S.h
-  drawScene(S,G,1.31)
-  canvas.getContext('2d').drawImage(G.cvs,0,0)
-}
 function mount(data){
   D=data
   sections();dataBook()
@@ -20,7 +12,6 @@ function mount(data){
   tables=null
   $('welcome').remove()
   document.title=D.year+' LINUX DO · 像素年报'+(D.demo?'（示例）':'')
-  window.removeEventListener('resize',background)
   $('start').focus({preventScroll:true})
 }
 async function read(file){
@@ -72,5 +63,4 @@ for(const type of ['dragover','drop','dragleave']){
     if(type==='drop')read(e.dataTransfer.files[0])
   })
 }
-window.addEventListener('resize',background)
-background()
+$('browse').disabled=$('demo').disabled=false

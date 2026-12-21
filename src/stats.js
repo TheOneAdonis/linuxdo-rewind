@@ -156,7 +156,9 @@ const Rewind = (() => {
     const tot=d[0].map((_,k)=>k?d.reduce((a,r)=>a+r[k],0):0)
     const peak=k=>d.reduce((a,r,i)=>r[k]>d[a][k]?i:a,0)
     const qDays=[0,1,2,3].map(q=>d.filter(r=>Math.floor((r[0]-1)/3)===q).length)
-    return {year,name,d,cutoff,days,nDays,qDays,visited,longest,tail,tot,peaks:tot.map((_,i)=>peak(i)),
+    const allThree=d.filter(r=>r[1]&&r[2]&&r[3]).length
+    const awards=[...badges.values()].reduce((n,v)=>n+v,0)
+    return {year,name,d,cutoff,days,nDays,qDays,visited,longest,tail,tot,allThree,awards,peaks:tot.map((_,i)=>peak(i)),
       badges:[...badges],topics:topics.size,prev:previous,cloud,
       cats:[...cats.values()].map(([n,v,set,likes,first])=>[n,v,set.size,likes,first]),
       unique,night,posts:tot[1],replies:tot[1]-tot[6],late:highlight(late),popular:highlight(popular),

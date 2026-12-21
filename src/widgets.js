@@ -1,3 +1,8 @@
+const heatColors=[['#eee1c4','#f8ca75','#ff9b43','#f76737','#d33731','#8e1e39'],['#eee1c4','#a2e5dc','#5cc9c3','#3199ad','#196797','#203d69'],['#eee1c4','#ffbfbb','#fb8493','#ed5875','#c52760','#821746']]
+const heatBins=[[0,1,5,10,20,30],[0,1,250,500,750,1000],[0,1,20,40,60,80]]
+function heatColor(metric,value){
+ return heatColors[metric][heatBins[metric].filter(n=>value>=n).length-1]
+}
 // Charts use the same daily rows and period definitions as the data book.
 function bootWidgets({tone,stats}){
  const nice=n=>n.toLocaleString('en-US'),idx=m=>new Date(Date.UTC(D.year,0,m+1)),week=n=>(idx(n).getUTCDay()+6)%7
@@ -22,8 +27,6 @@ function bootWidgets({tone,stats}){
  }
  // Each half-year starts at its real weekday. A hatch denotes dates outside the export.
  let met=0,chosen=0,days=[],values=D.d
- const palettes=[['#eee1c4','#f8ca75','#ff9b43','#f76737','#d33731','#8e1e39'],['#eee1c4','#a2e5dc','#5cc9c3','#3199ad','#196797','#203d69'],['#eee1c4','#ffbfbb','#fb8493','#ed5875','#c52760','#821746']]
- const bins=[[0,1,5,10,20,30],[0,1,250,500,750,1000],[0,1,20,40,60,80]]
  const labelAt=i=>dayLabel(i)+'  ·  '+['发言','阅读','送赞'][met]+' '+nice(values[i][met+1])+' '+['条','帖','次'][met]
  let origin=0
  for(let z=0;z<2;z++){
@@ -62,10 +65,10 @@ function bootWidgets({tone,stats}){
  met=j
  let mx=Math.max(...values.map(r=>r[met+1]))
  days.forEach((b,i)=>{
- let n=values[i][met+1],v=bins[met].filter(d=>n>=d).length-1
- b.style.backgroundColor=palettes[met][v];b.setAttribute('aria-label',labelAt(i));b.tabIndex=-1
+ let n=values[i][met+1]
+ b.style.backgroundColor=heatColor(met,n);b.setAttribute('aria-label',labelAt(i));b.tabIndex=-1
  })
- $('tones').innerHTML='少'+palettes[met].map((color,k)=>'<i style="background:'+color+'" title="'+bins[met][k]+(k===5?' 以上':' 至 '+(bins[met][k+1]-1))+'"></i>').join('')+'多'
+ $('tones').innerHTML='少'+heatColors[met].map((color,k)=>'<i style="background:'+color+'" title="'+heatBins[met][k]+(k===5?' 以上':' 至 '+(heatBins[met][k+1]-1))+'"></i>').join('')+'多'
  selectDay(values.findIndex(r=>r[met+1]===mx))
  }
  $('calLeft').onclick=()=>selectDay(chosen-1);$('calRight').onclick=()=>selectDay(chosen+1)
